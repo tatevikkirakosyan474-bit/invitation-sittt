@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background: linear-gradient(135deg,#f7f2ee,#ffffff);
+  display:flex;
+  justify-content:center;
+  font-family:'Montserrat', sans-serif;
+  color:#2c2c2c;
+}
+
+/* MAIN CARD */
+.card{
+  width:390px;
+  margin:20px;
+  border-radius:30px;
+  overflow:hidden;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+/* IMAGE */
+.hero{
+  position:relative;
+}
+
+
+.hero::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255,255,255,0.18),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255,255,255,0.12),
+      transparent 18%
+    );
+
+  pointer-events:none;
+}
+
+.hero img{
+  width:100%;
+  height:460px;
+  object-fit:cover;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.overlay{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:30px;
+  background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
+  color:white;
+  text-align:center;
+}
+
+/* ===== HERO OVERLAY ===== */
+
+.overlay{
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:flex-end;
+
+  text-align:center;
+
+  padding:46px 24px 38px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(18,15,14,0.62),
+      rgba(18,15,14,0.18),
+      transparent
+    );
+}
+
+/* ===== NAMES ===== */
+
+.names{
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:48px;
+
+  font-weight:500;
+
+  color:#ffffff;
+
+  line-height:1;
+
+  letter-spacing:1px;
+
+  margin-bottom:14px;
+
+  text-shadow:
+    0 8px 24px rgba(0,0,0,0.20);
+
+  animation:fadeNames 1.8s ease;
+
+
+    transform:translateY(-22px);
+
+}
+
+/* ===== & ===== */
+
+.names span{
+  font-size:30px;
+
+  opacity:0.88;
+
+  margin:0 8px;
+
+  font-style:italic;
+}
+
+/* ===== DATE ===== */
+
+.date{
+  font-size:11px;
+
+  letter-spacing:5px;
+
+  text-transform:uppercase;
+
+  color:rgba(255,255,255,0.82);
+
+  font-weight:300;
+
+  animation:fadeDate 2s ease;
+
+    transform:translateY(-20px);
+
+}
+
+/* ===== ANIMATION ===== */
+
+@keyframes fadeNames{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeDate{
+  from{
+    opacity:0;
+    letter-spacing:10px;
+  }
+
+  to{
+    opacity:1;
+    letter-spacing:5px;
+  }
+}
+
+
+/* ===== MUSIC PLAYER ===== */
+
+.music-player{
+  display:flex;
+
+  justify-content:center;
+
+  margin-top:-22px;
+  margin-bottom:28px;
+
+  position:relative;
+
+  z-index:20;
+}
+
+/* ===== BUTTON ===== */
+
+#musicBtn{
+  width:52px;
+  height:52px;
+
+  border:none;
+
+  border-radius:50%;
+
+  cursor:pointer;
+
+  font-size:18px;
+
+  color:#8a756b;
+
+  background:
+    rgba(255,255,255,0.72);
+
+  backdrop-filter:blur(14px);
+
+  border:
+    1px solid rgba(255,255,255,0.9);
+
+  box-shadow:
+    0 10px 24px rgba(180,160,150,0.10);
+
+  transition:.45s ease;
+
+  animation:
+    softMusic 4s ease-in-out infinite;
+}
+
+/* ===== HOVER ===== */
+
+#musicBtn:hover{
+  transform:
+    scale(1.08);
+
+  background:
+    rgba(255,255,255,0.92);
+
+  box-shadow:
+    0 16px 30px rgba(180,160,150,0.14);
+}
+
+/* ===== PLAYING ===== */
+
+#musicBtn.playing{
+  color:#b19183;
+
+  box-shadow:
+    0 0 22px rgba(220,200,190,0.34);
+}
+
+/* ===== FLOAT ===== */
+
+@keyframes softMusic{
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-3px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+/* ===== LOVE TEXT ===== */
+/* ===== LOVE BLOCK ===== */
+
+.love-block{
+  position:relative;
+
+  margin:18px 22px 42px;
+
+  height:560px;
+
+  border-radius:38px;
+
+  overflow:hidden;
+
+  background:#f5f1ee;
+
+  box-shadow:
+    0 20px 48px rgba(190,170,160,0.10);
+}
+
+/* ===== IMAGE ===== */
+
+.love-image{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  display:block;
+
+  opacity:0.55; /* Թափանցիկություն */
+
+  filter:
+    grayscale(100%)
+    brightness(1.05)
+    contrast(1.02);
+}
+/* ===== SOFT TRANSPARENT OVERLAY ===== */
+
+/* ===== DARK SOFT OVERLAY ===== */
+
+/* ===== SOFT OVERLAY ===== */
+
+.love-block::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255,255,255,0.22) 0%,
+      rgba(255,255,255,0.12) 35%,
+      rgba(255,255,255,0.05) 70%,
+      rgba(255,255,255,0.02) 100%
+    );
+}
+/* ===== LIGHT EFFECT ===== */
+
+.love-block::before{
+  content:"";
+
+  position:absolute;
+
+  width:240px;
+  height:240px;
+
+  top:-120px;
+  right:-100px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      rgba(255,255,255,0.28),
+      transparent
+    );
+
+  z-index:1;
+}
+
+/* ===== TEXT ===== */
+
+/* ===== LOVE TEXT ===== */
+
+/* ===== LOVE TEXT ===== */
+
+.love-text{
+  position:absolute;
+
+  left:0;
+  right:0;
+
+  bottom:62px;
+
+  z-index:3;
+
+  text-align:center;
+
+  padding:0 44px;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:20px;
+
+  font-weight:300;
+
+  font-style:italic;
+
+  line-height:2.15;
+
+  letter-spacing:0.6px;
+
+  color:#2c2623;
+
+  text-shadow:
+    0 2px 10px rgba(255,255,255,0.28);
+
+  animation:
+    textReveal 2s ease;
+}
+
+/* ===== EACH LINE ===== */
+
+.love-text span{
+  display:block;
+
+  position:relative;
+
+  opacity:.96;
+
+  transition:.4s ease;
+}
+
+/* ===== SOFT HOVER ===== */
+
+.love-text span:hover{
+  transform:translateY(-2px);
+
+  opacity:1;
+}
+
+/* ===== BEAUTIFUL DECOR ===== */
+
+.love-text::before{
+  content:"✦";
+
+  display:block;
+
+  margin-bottom:22px;
+
+  font-size:9px;
+
+  color:#8f847d;
+
+  opacity:.7;
+}
+
+/* ===== LAST LINE ===== */
+
+.love-text span:last-child{
+  margin-top:10px;
+
+  font-size:18px;
+
+  letter-spacing:1px;
+
+  color:#5d534e;
+}
+
+/* ===== SOFT APPEAR ===== */
+
+@keyframes textReveal{
+  from{
+    opacity:0;
+    transform:translateY(14px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* ===== SECTION ===== */
+
+.section{
+  padding:40px 24px;
+  text-align:center;
+}
+
+/* ===== TITLE ===== */
+
+/* ===== COUNTDOWN TITLE ===== */
+
+/* ===== COUNTDOWN SECTION ===== */
+
+.section{
+  padding:48px 24px 42px;
+
+  text-align:center;
+
+  position:relative;
+
+  animation:
+    fadeUp 1.4s ease;
+}
+
+/* ===== TITLE ===== */
+
+.title{
+  position:relative;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:30px;
+
+  font-weight:400;
+
+  color:#4a4340;
+
+  letter-spacing:0.2px;
+
+  line-height:1.2;
+
+  margin-bottom:34px;
+
+  animation:
+    titleGlow 5s ease-in-out infinite;
+}
+
+/* ===== SOFT DECOR ===== */
+
+.title::before{
+  content:"✦";
+
+  display:block;
+
+  margin-bottom:10px;
+
+  font-size:8px;
+
+  color:#c2bab5;
+
+  opacity:.8;
+}
+
+/* ===== THIN LINE ===== */
+
+.title::after{
+  content:"";
+
+  width:42px;
+  height:1px;
+
+  display:block;
+
+  margin:14px auto 0;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      #ddd6d1,
+      transparent
+    );
+}
+
+/* ===== COUNTDOWN ===== */
+
+.countdown{
+  display:flex;
+
+  justify-content:center;
+
+  gap:18px;
+}
+
+/* ===== ITEM ===== */
+
+.box{
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  animation:
+    softFloat 4.5s ease-in-out infinite;
+}
+
+/* ===== DELAY ===== */
+
+.box:nth-child(2){
+  animation-delay:.6s;
+}
+
+.box:nth-child(3){
+  animation-delay:1.2s;
+}
+
+.box:nth-child(4){
+  animation-delay:1.8s;
+}
+
+/* ===== NUMBER ===== */
+
+.num{
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:46px;
+
+  font-weight:300;
+
+  color:#2f2a28;
+
+  line-height:1;
+
+  letter-spacing:-1px;
+
+  position:relative;
+
+  transition:.4s ease;
+}
+
+/* ===== NUMBER LINE ===== */
+
+.num::after{
+  content:"";
+
+  width:14px;
+  height:1px;
+
+  background:#ddd5cf;
+
+  display:block;
+
+  margin:12px auto 0;
+}
+
+/* ===== LABEL ===== */
+
+.label{
+  margin-top:10px;
+
+  font-size:8px;
+
+  letter-spacing:3px;
+
+  text-transform:uppercase;
+
+  color:#938b86;
+
+  font-weight:300;
+}
+
+/* ===== HOVER ===== */
+
+.box:hover .num{
+  transform:scale(1.05);
+
+  opacity:.82;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(14px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes softFloat{
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-3px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+@keyframes titleGlow{
+  0%{
+    opacity:.82;
+  }
+
+  50%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:.82;
+  }
+}
+
+/* PROGRAM */
+/* ===== CARD ===== */
+
+.event{
+  position:relative;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.52),
+      rgba(255,255,255,0.34)
+    );
+
+  backdrop-filter:blur(24px);
+
+  border-radius:48px;
+
+  padding:24px;
+
+  overflow:hidden;
+
+  text-align:center;
+
+  border:
+    1px solid rgba(255,255,255,0.75);
+
+  box-shadow:
+    0 18px 50px rgba(170,150,140,0.06);
+
+  transition:
+    transform .7s ease,
+    box-shadow .7s ease;
+}
+
+/* ===== FLOAT EFFECT ===== */
+
+.event:hover{
+  transform:
+    translateY(-6px);
+
+  box-shadow:
+    0 26px 56px rgba(170,150,140,0.10);
+}
+
+/* ===== IMAGE ===== */
+
+.event-left{
+  width:100%;
+  height:255px;
+
+  border-radius:36px;
+
+  overflow:hidden;
+
+  margin-bottom:28px;
+
+  position:relative;
+}
+
+/* ===== IMAGE ===== */
+
+.icon{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:1.8s ease;
+
+  filter:
+    brightness(1.01)
+    contrast(1.02)
+    saturate(.9);
+}
+
+/* ===== IMAGE HOVER ===== */
+
+.event:hover .icon{
+  transform:scale(1.045);
+}
+
+/* ===== SOFT OVERLAY ===== */
+
+.event-left::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255,255,255,0.16),
+      rgba(255,255,255,0.03)
+    );
+}
+
+/* ===== TIME ===== */
+
+.event-time{
+  font-size:10px;
+
+  letter-spacing:7px;
+
+  color:#b8a39a;
+
+  margin-bottom:16px;
+
+  font-weight:300;
+
+  opacity:.9;
+}
+
+/* ===== NAME ===== */
+
+/* ===== EVENT NAME ===== */
+
+.event-name{
+  position:relative;
+
+  display:inline-block;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:38px;
+
+  font-weight:400;
+
+  font-style:italic;
+
+  line-height:1.1;
+
+  letter-spacing:.8px;
+
+  color:#4d433e;
+
+  margin-bottom:18px;
+
+  text-shadow:
+    0 2px 10px rgba(255,255,255,0.22);
+}
+
+/* ===== SOFT LINE ===== */
+
+.event-name::after{
+  content:"";
+
+  width:42px;
+  height:1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      #d8c2b7,
+      transparent
+    );
+
+  display:block;
+
+  margin:14px auto 0;
+
+  opacity:.9;
+}
+
+/* ===== SOFT APPEAR ===== */
+
+.event-name{
+  animation:
+    fadeName 1.8s ease;
+}
+
+@keyframes fadeName{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ===== ADDRESS ===== */
+
+.event-sub{
+  font-size:12px;
+
+  line-height:2.1;
+
+  color:#9d8b82;
+
+  margin-bottom:28px;
+
+  letter-spacing:.5px;
+}
+
+/* ===== BUTTON ===== */
+
+.map-btn{
+  position:relative;
+
+  display:inline-flex;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:14px 34px;
+
+  border-radius:80px;
+
+  overflow:hidden;
+
+  text-decoration:none;
+
+  background:
+    rgba(255,255,255,0.62);
+
+  backdrop-filter:blur(16px);
+
+  border:
+    1px solid rgba(229,216,209,0.72);
+
+  color:#866f64;
+
+  font-size:9px;
+
+  letter-spacing:3px;
+
+  transition:.55s ease;
+
+  box-shadow:
+    0 10px 24px rgba(170,150,140,0.05);
+}
+
+/* ===== LIGHT MOVE ===== */
+
+.map-btn::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-140%;
+
+  width:100%;
+  height:100%;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.92),
+      transparent
+    );
+
+  transition:1.2s;
+}
+
+.map-btn:hover::before{
+  left:140%;
+}
+
+/* ===== BUTTON HOVER ===== */
+
+.map-btn:hover{
+  transform:
+    translateY(-2px)
+    scale(1.02);
+
+  background:
+    rgba(255,255,255,0.9);
+
+  box-shadow:
+    0 18px 34px rgba(170,150,140,0.09);
+}
+
+
+/* ===== FINAL PHOTO ===== */
+/* ===== FINAL PHOTO ===== */
+
+.final-photo{
+  width:100%;
+
+  margin-top:34px;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+/* ===== IMAGE ===== */
+
+.final-photo img{
+  width:100%;
+
+  height:620px;
+
+  object-fit:cover;
+
+  display:block;
+
+  filter:
+    brightness(.98)
+    contrast(1.02)
+    saturate(.92);
+}
+
+/* ===== SOFT OVERLAY ===== */
+
+.final-photo::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255,255,255,0.10),
+      transparent 55%
+    );
+}
+
+/* ===== CALENDAR ===== */
+
+.calendar-block{
+  margin:0 22px 46px;
+
+  padding:34px 26px;
+
+  border-radius:42px;
+
+  background:
+    rgba(255,255,255,0.48);
+
+  backdrop-filter:blur(20px);
+
+  border:
+    1px solid rgba(255,255,255,0.75);
+
+  box-shadow:
+    0 18px 46px rgba(180,160,150,0.06);
+}
+
+/* ===== MONTH ===== */
+
+.calendar-top{
+  text-align:center;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:34px;
+
+  color:#4e433e;
+
+  margin-bottom:28px;
+
+  letter-spacing:.6px;
+}
+
+/* ===== GRID ===== */
+
+.calendar-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(7,1fr);
+
+  gap:12px;
+
+  text-align:center;
+}
+
+/* ===== DAY NAME ===== */
+
+.day-name{
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  color:#b49f95;
+
+  margin-bottom:8px;
+}
+
+/* ===== ACTIVE NAME ===== */
+
+.active-name{
+  color:#7b655a;
+}
+
+/* ===== DAY ===== */
+
+.day{
+  height:42px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  font-size:13px;
+
+  color:#75675f;
+
+  font-weight:300;
+
+  position:relative;
+}
+
+/* ===== EMPTY ===== */
+
+.empty{
+  opacity:0;
+}
+
+/* ===== ACTIVE DATE ===== */
+
+/* ===== ACTIVE DATE ===== */
+
+.day.active{
+  position:relative;
+
+  width:46px;
+  height:46px;
+
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:18px;
+
+  color:#7b6860;
+
+  border-radius:16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,250,247,0.96),
+      rgba(244,233,227,0.92)
+    );
+
+  border:
+    1px solid rgba(223,206,198,0.55);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+    0 8px 22px rgba(190,170,160,0.08);
+
+  transition:.45s ease;
+}
+
+/* ===== INNER FRAME ===== */
+
+.day.active::before{
+  content:"";
+
+  position:absolute;
+
+  inset:4px;
+
+  border-radius:12px;
+
+  border:
+    1px solid rgba(255,255,255,0.8);
+}
+
+/* ===== SMALL DECOR ===== */
+
+.day.active::after{
+  content:"✦";
+
+  position:absolute;
+
+  top:-13px;
+
+  font-size:8px;
+
+  color:#d9c4ba;
+
+  opacity:.9;
+}
+
+/* ===== HOVER ===== */
+
+.day.active:hover{
+  transform:
+    translateY(-2px)
+    scale(1.03);
+
+  box-shadow:
+    0 14px 26px rgba(190,170,160,0.12);
+}
+
+
+
+
+
+/* ===== ENDING BLOCK ===== */
+
+/* ===== ENDING BLOCK ===== */
+
+/* ===== ENDING BLOCK ===== */
+
+/* ===== ENDING BLOCK ===== */
+
+.ending-block{
+  position:relative;
+
+  padding:70px 34px 72px;
+
+  text-align:center;
+
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.18),
+      rgba(255,255,255,0.95)
+    );
+}
+
+/* ===== SOFT LIGHT ===== */
+
+.ending-block::before{
+  content:"";
+
+  position:absolute;
+
+  width:260px;
+  height:260px;
+
+  top:-170px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      rgba(255,255,255,0.95),
+      transparent 72%
+    );
+
+  opacity:.9;
+}
+
+/* ===== TEXT ===== */
+
+.ending-text{
+  position:relative;
+
+  z-index:2;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:19px;
+
+  line-height:2.1;
+
+  font-weight:300;
+
+  font-style:italic;
+
+  letter-spacing:.3px;
+
+  color:#6a5f59;
+
+  text-shadow:
+    0 1px 8px rgba(255,255,255,0.65);
+
+  opacity:.96;
+
+  animation:
+    elegantFade 2s ease;
+}
+
+/* ===== SMALL STAR ===== */
+
+.ending-text::before{
+  content:"✦";
+
+  display:block;
+
+  margin-bottom:18px;
+
+  font-size:6px;
+
+  color:#d8cac3;
+
+  opacity:.65;
+}
+
+/* ===== SOFT LINE ===== */
+
+.ending-text::after{
+  content:"";
+
+  width:26px;
+  height:1px;
+
+  display:block;
+
+  margin:24px auto 0;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      #ddd2cc,
+      transparent
+    );
+
+  opacity:.55;
+}
+
+/* ===== BRAND ===== */
+
+/* ===== BRAND ===== */
+
+.ending-brand{
+  position:relative;
+
+  z-index:2;
+
+  margin-top:24px;
+
+  font-family:'Cormorant Garamond', serif;
+
+  font-size:16px;
+
+  font-weight:500;
+
+  font-style:italic;
+
+  letter-spacing:4px;
+
+  color:#7f6d64;
+
+  opacity:1;
+
+  text-shadow:
+    0 2px 12px rgba(255,255,255,0.95),
+    0 1px 2px rgba(120,100,90,0.18);
+
+  transition:.4s ease;
+}
+
+/* ===== DECOR LINE ===== */
+
+.ending-brand::before,
+.ending-brand::after{
+  content:"";
+
+  display:inline-block;
+
+  width:26px;
+  height:1px;
+
+  margin:0 10px;
+
+  vertical-align:middle;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      #d7c6bd,
+      transparent
+    );
+}
+
+/* ===== HOVER ===== */
+
+.ending-brand:hover{
+  letter-spacing:6px;
+
+  color:#6d5d55;
+}
+
+/* ===== MUSIC BUTTON ===== */
+
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- Քո նկարը -->
+  <img src="main-photo.JPG" />
+
+  <div class="overlay">
+
+    <div class="hero-line"></div>
+
+    <div class="names">
+      Sergey <span>&</span> Hasmik
+    </div>
+
+    <div class="date">
+      10 Հունիս 2026
+    </div>
+
+    <div class="hero-line bottom"></div>
+
+  </div>
+
+</div>
+
+
+<!-- MUSIC BUTTON -->
+<div class="music-player">
+
+  <button id="musicBtn">
+    ♫
+  </button>
+
+  <audio id="weddingMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+</div>
+
+  <!-- COUNTDOWN -->
+  <div class="section">
+    <div class="title">Մինչ մեր օրը</div>
+
+    <div class="countdown">
+      <div class="box">
+        <div class="num" id="days">0</div>
+        <div class="label">Օր</div>
+      </div>
+
+      <div class="box">
+        <div class="num" id="hours">0</div>
+        <div class="label">Ժամ</div>
+      </div>
+
+      <div class="box">
+        <div class="num" id="minutes">0</div>
+        <div class="label">Րոպե</div>
+      </div>
+
+      <div class="box">
+        <div class="num" id="seconds">0</div>
+        <div class="label">Վայրկյան</div>
+      </div>
+    </div>
+  </div>
+
+ <!-- LOVE BLOCK -->
+
+<!-- LOVE BLOCK -->
+
+<div class="love-block">
+
+  <img src="love-photo.JPG" class="love-image">
+
+<div class="love-text">
+
+  <span>Սիրով սպասում ենք ձեզ</span>
+
+  <span>մեր ամենահիշարժան օրը նշելու,</span>
+
+  <span>որտեղ մենք կասենք «այո»</span>
+
+  <span>իսկ դուք՝ «էլի լցրու»</span>
+
+</div>
+
+</div>
+
+
+<!-- CALENDAR BLOCK -->
+
+<div class="calendar-block">
+
+  <div class="calendar-top">
+    Հունիս 2026
+  </div>
+
+  <div class="calendar-grid">
+
+    <!-- WEEK DAYS -->
+
+    <div class="day-name">Երկ</div>
+    <div class="day-name">Երք</div>
+    <div class="day-name active-name">Չրք</div>
+    <div class="day-name">Հնգ</div>
+    <div class="day-name">Ուրբ</div>
+    <div class="day-name">Շբթ</div>
+    <div class="day-name">Կիր</div>
+
+    <!-- FIRST WEEK -->
+
+    <div class="day">1</div>
+    <div class="day">2</div>
+    <div class="day">3</div>
+    <div class="day">4</div>
+    <div class="day">5</div>
+    <div class="day">6</div>
+    <div class="day">7</div>
+
+    <!-- SECOND WEEK -->
+
+    <div class="day">8</div>
+    <div class="day">9</div>
+
+    <!-- ACTIVE DATE -->
+
+    <div class="day active">10</div>
+
+    <div class="day">11</div>
+    <div class="day">12</div>
+    <div class="day">13</div>
+    <div class="day">14</div>
+
+    <!-- THIRD WEEK -->
+
+    <div class="day">15</div>
+    <div class="day">16</div>
+    <div class="day">17</div>
+    <div class="day">18</div>
+    <div class="day">19</div>
+    <div class="day">20</div>
+    <div class="day">21</div>
+
+    <!-- FOURTH WEEK -->
+
+    <div class="day">22</div>
+    <div class="day">23</div>
+    <div class="day">24</div>
+    <div class="day">25</div>
+    <div class="day">26</div>
+    <div class="day">27</div>
+    <div class="day">28</div>
+
+    <!-- LAST DAYS -->
+
+    <div class="day">29</div>
+    <div class="day">30</div>
+
+  </div>
+
+</div>
+
+  <!-- PROGRAM -->
+<div class="section">
+  <div class="title">Օրվա ընթացք</div>
+
+  <div class="schedule">
+
+
+
+
+      <!-- ՓԵՍԱՅԻ ՏՈՒՆ -->
+    <div class="event">
+
+      <div class="event-left">
+        <img src="groom-house.png" class="icon">
+      </div>
+
+      <div class="event-center">
+
+        <div class="event-time">09:30</div>
+
+        <div class="event-name">
+          Փեսայի տուն
+        </div>
+
+        <div class="event-sub">
+          Վերին Գետաշեն
+        </div>
+
+        <a class="map-btn"
+           href="https://maps.google.com/?q=40.138512,45.250542"
+           target="_blank">
+           Բացել քարտեզը
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- ՀԱՐՍԻ ՏՈՒՆ -->
+    <div class="event">
+
+      <div class="event-left">
+        <img src="bride-house.png" class="icon">
+      </div>
+
+      <div class="event-center">
+
+        <div class="event-time">10:30</div>
+
+        <div class="event-name">
+          Հարսի տուն
+        </div>
+
+        <div class="event-sub">
+          Ներքին Գետաշեն
+        </div>
+
+        <a class="map-btn"
+           href="https://maps.google.com/?q=40.137611,45.277374"
+           target="_blank">
+           Բացել քարտեզը
+        </a>
+
+      </div>
+
+    </div>
+
+  
+
+    <!-- ԵԿԵՂԵՑԻ -->
+    <div class="event">
+
+      <div class="event-left">
+        <img src="church.jpg" class="icon">
+      </div>
+
+      <div class="event-center">
+
+        <div class="event-time">12:00</div>
+
+        <div class="event-name">
+          Եկեղեցի
+        </div>
+
+        <div class="event-sub">
+          Արմաղանի Սուրբ Հարություն եկեղեցի
+        </div>
+
+        <a class="map-btn"
+           href="https://maps.google.com/?q=40.123695,45.244621"
+           target="_blank">
+           Բացել քարտեզը
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- ՌԵՍՏՈՐԱՆ -->
+    <div class="event">
+
+      <div class="event-left">
+        <img src="restaurant.jpg" class="icon">
+      </div>
+
+      <div class="event-center">
+
+        <div class="event-time">17:00</div>
+
+        <div class="event-name">
+          Ռեստորան
+        </div>
+
+        <div class="event-sub">
+          Շանթ հարսանյաց սրահ
+        </div>
+
+        <a class="map-btn"
+           href=" https://yandex.ru/navi/org/shant_wedding_hall/143801771607"
+           target="_blank">
+           Բացել քարտեզը
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  
+<div class="final-photo">
+  <img src="final-photo.JPG" alt="">
+</div>
+
+
+<!-- FINAL TEXT BLOCK -->
+
+<!-- ENDING BLOCK -->
+
+<div class="ending-block">
+
+  <div class="ending-text">
+    Հարգելի՛ հյուրեր,<br>
+    խնդրում ենք ներկայանալ
+    հարմարավետ կոշիկներով
+    և բարձր տրամադրությամբ՝<br>
+    միասին մինչև ուշ գիշեր
+    ուրախանալու համար
+  </div>
+
+  <div class="ending-brand">
+    moment.am
+  </div>
+
+</div>
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+
+</div>
+
+
+
+<!-- FINAL PHOTO BLOCK -->
+
+
+<script>
+const weddingDate = new Date("June 10, 2026 00:00:00").getTime();
+
+function update(){
+  const now = new Date().getTime();
+  const diff = weddingDate - now;
+
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("days").innerText = d;
+  document.getElementById("hours").innerText = h;
+  document.getElementById("minutes").innerText = m;
+  document.getElementById("seconds").innerText = s;
+}
+
+setInterval(update,1000);
+update();
+</script>
+
+
+<script>
+const music = document.getElementById("weddingMusic");
+const btn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+btn.addEventListener("click", () => {
+
+  if(isPlaying){
+
+    music.pause();
+
+    btn.innerHTML = "♫";
+
+    btn.classList.remove("playing");
+
+    isPlaying = false;
+
+  } else {
+
+    music.play();
+
+    btn.innerHTML = "❚❚";
+
+    btn.classList.add("playing");
+
+    isPlaying = true;
+  }
+
+});
+</script>
+</body>
+</html>
